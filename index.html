@@ -121,23 +121,23 @@ h1 {
   padding: 20px;
 }
 .hero-art {
+  margin: 0;
   min-height: 100%;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  background: var(--cp-accent-soft);
-  border: 1px dashed var(--cp-border-strong);
+  background: var(--cp-surface-soft);
+  border: 1px solid var(--cp-border);
   border-radius: 12px;
-  padding: 28px;
+  overflow: hidden;
 }
-.hero-art strong {
+.hero-image {
   display: block;
-  font-size: 28px;
-  line-height: 1.1;
-  margin-bottom: 8px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
-.hero-art span {
+.hero-art figcaption {
+  padding: 12px 14px;
   color: var(--cp-text-muted);
+  font-size: 14px;
 }
 .video {
   background: var(--cp-surface-soft);
@@ -246,16 +246,20 @@ h3 {
   gap: 20px;
   margin-bottom: 16px;
 }
-.station-mark {
+.station-media {
+  margin: 0;
   border-radius: 12px;
-  border: 1px dashed var(--cp-border-strong);
-  background: var(--cp-accent-soft);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  font-weight: 700;
+  overflow: hidden;
+}
+.station-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
   min-height: 160px;
-  padding: 12px;
+  object-fit: cover;
+}
+.station-media figcaption {
+  display: none;
 }
 .station ul {
   margin: 10px 0 0;
@@ -272,6 +276,32 @@ h3 {
   border-radius: 16px;
   box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
   padding: 18px;
+}
+.overview-photo,
+.side-image,
+.media-card {
+  margin: 16px 0 0;
+}
+.overview-photo img,
+.side-image img,
+.media-card img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--cp-border);
+}
+.overview-photo figcaption,
+.side-image figcaption,
+.media-card figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--cp-text-muted);
+}
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
 }
 .plain {
   padding-left: 20px;
@@ -328,6 +358,7 @@ footer {
 }
 @media (max-width: 980px) {
   .hero-grid, .three, .station, .two { grid-template-columns: 1fr; }
+  .media-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 580px) {
@@ -351,12 +382,10 @@ footer {
       </div>
     </div>
     <div class="hero-panel">
-      <div class="hero-art">
-        <div>
-          <strong>From announcement to action</strong>
-          <span>A chaptered case study flow inspired by event showcase pages.</span>
-        </div>
-      </div>
+      <figure class="hero-art">
+        <img class="hero-image" src="images/hero-storefront.jpg" alt="The Record Store storefront with a Build Your Next Skill marquee, the jukebox just inside the door and attendees browsing">
+        <figcaption>From announcement to action: a record-store journey that turns product messaging into immediate skilling behavior.</figcaption>
+      </figure>
     </div>
   </div>
 </header>
@@ -383,6 +412,10 @@ footer {
         <div class="stat"><strong>+60%</strong><span>AI Skills Navigator sign-ins the week after Ignite (45K)</span></div>
         <div class="stat"><strong>~1.5M</strong><span>social impressions for Ignite skilling content</span></div>
       </div>
+      <figure class="overview-photo">
+        <img src="images/store-aerial-entrance.jpg" alt="Aerial view of the Skills Hub entrance with attendees streaming in under Build Your Next Skill and Every Skill Has a Track signs">
+        <figcaption>High footfall at the Skills Hub entrance made the activation visible and easy to join.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -414,7 +447,10 @@ footer {
       <h2>Inside the store</h2>
 
       <article class="station">
-        <div class="station-mark">Station 01<br>Curated skilling playlists</div>
+        <figure class="station-media">
+          <img src="images/record-bins-neon.jpg" alt="Record crates sitting on top of retro speakers under a pink neon sign reading Find your playlist">
+          <figcaption>Station 01 - Curated skilling playlists</figcaption>
+        </figure>
         <div>
           <h3>Record bins</h3>
           <p>Every record in the bins is a real AI Skills Navigator playlist, built around a role, product or goal. Attendees flip through the crates like any record store, pull a sleeve that fits, and scan its QR code. The playlist opens on their phone, ready to start.</p>
@@ -427,7 +463,10 @@ footer {
       </article>
 
       <article class="station">
-        <div class="station-mark">Station 02<br>AI playlist builder</div>
+        <figure class="station-media">
+          <img src="images/jukebox-station.jpg" alt="The Record Store jukebox, its touchscreen reading Build your AI learning playlist">
+          <figcaption>Station 02 - AI playlist builder</figcaption>
+        </figure>
         <div>
           <h3>The jukebox</h3>
           <p>A touchscreen jukebox turns AI Skills Navigator's playlist builder into a 60-second game. Attendees "pick four tracks" by answering music-themed questions: the work moment they want to soundtrack, the vibe, the tempo, and where they want the biggest upgrade. The jukebox then "presses" a personalized playlist and shows it as a record sleeve with a QR code to take home.</p>
@@ -442,7 +481,10 @@ footer {
       </article>
 
       <article class="station">
-        <div class="station-mark">Station 03<br>Credential discovery</div>
+        <figure class="station-media">
+          <img src="images/dj-credible-station.jpg" alt="DJ Credible station: two screens reading Help me find my mix, beside a wall of framed gold records and a Build your skills neon sign">
+          <figcaption>Station 03 - Credential discovery</figcaption>
+        </figure>
         <div>
           <h3>DJ Credible</h3>
           <p>DJ Credible sits under a wall of gold records, because credentials are the hits you earn. Its screen opens with "Help me find my mix": attendees chasing a certification but unsure which one tell DJ Credible a goal or a role, and it recommends the certifications to get them there. It connects the store to the free onsite certification exam available to every in-person attendee.</p>
@@ -455,7 +497,10 @@ footer {
       </article>
 
       <article class="station">
-        <div class="station-mark">Station 04<br>Module-to-podcast</div>
+        <figure class="station-media">
+          <img src="images/listening-lounge-station.jpg" alt="The Listening Lounge: laptops and high stools along a brick wall under a pink neon headphones sign">
+          <figcaption>Station 04 - Module-to-podcast</figcaption>
+        </figure>
         <div>
           <h3>Listening Lounge</h3>
           <p>AI Skills Navigator can turn any learning module into an AI-generated podcast. The Listening Lounge brought that feature to life: headphones, seating and coffee, so attendees could step off the show floor, pick a module and learn by ear.</p>
@@ -472,11 +517,29 @@ footer {
           <p class="kicker">Connected experiences</p>
           <h3>Credentials Corner and Skills Quest</h3>
           <p>The Credentials Corner helped attendees explore Microsoft Credentials and the free onsite certification exam available to every in-person attendee. Scanning in at the store earned Skills Quest points, which tied the Record Store into the event-wide game.</p>
+          <figure class="side-image">
+            <img src="images/skills-quest-rewards.jpg" alt="Attendees at the Skills Quest Rewards counter collecting points and prizes">
+            <figcaption>Skills Quest rewards activity connected the activation to broader event participation.</figcaption>
+          </figure>
           <p><strong>Learn more:</strong> <a href="https://learn.microsoft.com/en-us/training/topics/ignite/microsoft-ignite-2026-certification-registration">Onsite certification at Ignite 2026</a></p>
         </div>
         <aside class="side-note">
           <p class="kicker">Design details</p>
           <p>The environment used bins, sleeves, a jukebox metaphor, and DJ-style discovery to translate a digital product into a physical journey with immediate action on mobile.</p>
+          <div class="media-grid">
+            <figure class="media-card">
+              <img src="images/desktop-playlist-stations.jpg" alt="Desktop playlist stations under a Find your playlist neon sign, with record crates and gig posters">
+              <figcaption>Extra desktop stations increased throughput.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="images/gig-poster-wall.jpg" alt="Brick wall covered in gig-style posters with skilling messages such as Build your playlist and Apply your skills">
+              <figcaption>Gig-style posters reinforced skilling messages.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="images/lounge-corner-neon.jpg" alt="Lounge corner with leather chairs, a record player and a Microsoft Ignite 2026 neon sign">
+              <figcaption>Lounge seating made the space feel welcoming.</figcaption>
+            </figure>
+          </div>
         </aside>
       </div>
     </div>
@@ -501,6 +564,10 @@ footer {
         <aside class="side-note">
           <p class="kicker">Flow intent</p>
           <p>This chapter bridges announcements to practice, matching the "hear it, then do it" progression common in event post-launch pages.</p>
+          <figure class="side-image">
+            <img src="images/ignite-postcard-rack.jpg" alt="A postcard rack at Ignite with The Record Store, Skills Quest and Heard it at Ignite? Start learning it today postcards">
+            <figcaption>Postcards turned keynote momentum into next actions attendees could keep.</figcaption>
+          </figure>
         </aside>
       </div>
     </div>
