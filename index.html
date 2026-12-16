@@ -328,10 +328,27 @@ h3 {
   border-radius: 12px;
   border: 1px solid var(--cp-border);
 }
-.keynote-image img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
+.keynote-image-frame {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+.keynote-image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: inset(4px round 6px);
+  border: 0;
+  border-radius: 0;
+}
+#keynote .keynote-image {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
 }
 .side-image figcaption,
 .media-card figcaption {
@@ -350,6 +367,10 @@ h3 {
 }
 #keynote {
   background: var(--cp-bg-elevated);
+}
+#keynote .two {
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: stretch;
 }
 .keynote-editorial {
   display: grid;
@@ -510,6 +531,15 @@ footer {
 }
 @media (max-width: 980px) {
   .hero-grid, .three, .station, .two { grid-template-columns: 1fr; }
+  #keynote .two { grid-template-columns: 1fr; }
+  #keynote .keynote-image {
+    display: block;
+    width: min(240px, 100%);
+    margin: 16px auto 0;
+  }
+  #keynote .keynote-image-frame {
+    aspect-ratio: 2 / 3;
+  }
   .media-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .keynote-flow, .playlist-grid { grid-template-columns: 1fr 1fr; }
@@ -649,7 +679,7 @@ footer {
             <li>A few quick questions, then certification recommendations</li>
             <li>Sits next to the Credentials Corner for next steps</li>
           </ul>
-          <p><strong>Try it:</strong> <span class="ph">[Link to the DJ Credible experience]</span></p>
+          <p><strong>Try it:</strong> <a href="https://aka.ms/credentialscorner">Visit the Credentials Corner</a></p>
         </div>
       </article>
 
@@ -697,23 +727,21 @@ footer {
         <div>
           <p>For the first time, skilling was built into the core Ignite launch. Six AI Skills Navigator playlists were curated around the top keynote announcements, so attendees could go straight from hearing about a feature to learning it. The playlists were promoted on postcards at the event and in launch-day blogs.</p>
           <ul class="plain">
-            <li>AI at work: Put Microsoft Copilot and agents to work <span class="ph">[link]</span></li>
-            <li>Tokenomics and FinOps concepts <span class="ph">[link]</span></li>
-            <li>Evolve your security strategy in the age of AI <span class="ph">[link]</span></li>
-            <li>Secure your agentic insiders <span class="ph">[link]</span></li>
-            <li>Architect context-aware agents with the Microsoft IQ stack <span class="ph">[link]</span></li>
-            <li>Use Microsoft models in applications with Microsoft Foundry <span class="ph">[link]</span></li>
+            <li><a href="https://aka.ms/ignite26/blog/Simship/PL4">AI at work: Put Microsoft Copilot and agents to work</a></li>
+            <li><a href="https://aka.ms/ignite26/blog/Simship/PL3">Tokenomics and FinOps concepts</a></li>
+            <li><a href="https://aka.ms/ignite26/blog/Simship/PL1">Evolve your security strategy in the age of AI</a></li>
+            <li><a href="https://aka.ms/ignite26/blog/Simship/PL2">Secure your agentic insiders</a></li>
+            <li><a href="https://aka.ms/ignite26/blog/Simship/PL5">Architect context-aware agents with the Microsoft IQ stack</a></li>
+            <li><a href="https://aka.ms/ignite26/blog/Simship/PL6">Use Microsoft models in applications with Microsoft Foundry</a></li>
           </ul>
           <p><strong>Read:</strong> <a href="https://techcommunity.microsoft.com/blog/skills-hub-blog/heard-it-at-ignite-let%E2%80%99s-get-into-it-/4494135">Heard it at Ignite? Let's get into it.</a> - <a href="https://techcommunity.microsoft.com/blog/skills-hub-blog/ai-skills-navigator-at-microsoft-ignite-2026-learn-practice-apply/4502647">AI Skills Navigator at Microsoft Ignite 2026: Learn, practice, apply</a></p>
         </div>
-        <aside class="side-note">
-          <p class="kicker">Flow intent</p>
-          <p>This chapter bridges announcements to practice, matching the "hear it, then do it" progression common in event post-launch pages.</p>
-          <figure class="side-image keynote-image">
-            <img src="images/keynote-final.png" alt="AI Skills Navigator and keynote skilling experience at Microsoft Ignite">
-            <figcaption>Postcards turned keynote momentum into next actions attendees could keep.</figcaption>
-          </figure>
-        </aside>
+        <figure class="side-image keynote-image">
+          <div class="keynote-image-frame">
+            <img src="images/keynote-poster.png" alt="Ignite poster reading “Heard it at Ignite? Start learning it today.” with a QR code and colorful wave design">
+          </div>
+          <figcaption>At the Record Store entrance, an eye-catching sign connected keynote announcements to AI Skills Navigator playlists, giving attendees a hands-on way to build new skills right away.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -733,7 +761,6 @@ footer {
           <tr><td class="num">~1.5M</td><td><strong>Reach beyond the room.</strong> Social impressions for Ignite skilling content, about 2x the year before with 42% fewer posts. One creator video passed 400K views.</td></tr>
         </tbody>
       </table>
-      <p class="note">Survey: Record Store attendee survey, 12 respondents. Sign-in figures are for all AI Skills Navigator users. Social and launch figures cover all Ignite skilling content, of which the Record Store was the centerpiece.</p>
     </div>
   </section>
 
