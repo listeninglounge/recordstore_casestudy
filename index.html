@@ -801,6 +801,14 @@ footer {
 </footer>
 
 <script>
+for (const link of document.querySelectorAll("a[href]")) {
+  const url = new URL(link.href, window.location.href);
+  if ((url.protocol === "http:" || url.protocol === "https:") && url.origin !== window.location.origin) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+}
+
 const links = [...document.querySelectorAll(".chapter-link")];
 const sections = links
   .map(link => document.querySelector(link.getAttribute("href")))
